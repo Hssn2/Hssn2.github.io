@@ -1,0 +1,293 @@
+/* BeyondCanvas — tanıtım sitesi.
+   Tek dosya, bağımlılık yok: statik barındırıcıya sürükle-bırak yükleniyor.
+   Renkler değişkenler üzerinden; koyu tema aynı kümeyi yeniden tanımlıyor. */
+
+:root {
+  /* Mürekkep ve kâğıt. Nötrler mavi tarafa hafifçe kaydırılmış — düz gri
+     "seçilmemiş" duruyor, bu ton seçilmiş duruyor. */
+  --ink:        #14181d;
+  --ink-soft:   #444e5a;
+  --ink-faint:  #6b7684;
+  --paper:      #ffffff;
+  --paper-warm: #f5f6f8;
+  --line:       #dfe3e8;
+
+  /* Tek vurgu: derin çini mavisi. Bir tuval atölyesinin kendi rengiyle
+     yarışmasın diye doygunluğu düşük. */
+  --accent:     #1f5f7a;
+  --accent-lit: #2b7d9e;
+
+  --measure: 40rem;
+  --radius: 10px;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --ink:        #e7ebef;
+    --ink-soft:   #a8b3bf;
+    --ink-faint:  #7d8894;
+    --paper:      #0e1216;
+    --paper-warm: #161b21;
+    --line:       #272e36;
+    --accent:     #6fb6d4;
+    --accent-lit: #8fcbe4;
+  }
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto,
+               "Helvetica Neue", Arial, sans-serif;
+  font-size: 17px;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+
+.wrap {
+  width: 100%;
+  max-width: 68rem;
+  margin-inline: auto;
+  padding-inline: 1.5rem;
+}
+
+.wrap.narrow { max-width: 46rem; }
+
+/* ---- Başlık ------------------------------------------------------------- */
+
+.site-head {
+  border-bottom: 1px solid var(--line);
+  background: var(--paper);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.head-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  min-height: 4.25rem;
+  flex-wrap: wrap;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: .6rem;
+  font-weight: 640;
+  font-size: 1.05rem;
+  letter-spacing: -0.011em;
+  color: var(--ink);
+  text-decoration: none;
+}
+
+/* Marka işareti: çerçeve içinde çerçeve — ürünün kendisi. */
+.brand-mark {
+  width: 1.1rem;
+  height: 1.1rem;
+  border: 2px solid var(--accent);
+  border-radius: 3px;
+  position: relative;
+  flex: none;
+}
+
+.brand-mark::after {
+  content: "";
+  position: absolute;
+  inset: 3px;
+  border: 1px solid var(--accent);
+  opacity: .5;
+}
+
+.nav {
+  display: flex;
+  gap: 1.5rem;
+  font-size: .94rem;
+  flex-wrap: wrap;
+}
+
+.nav a { color: var(--ink-soft); text-decoration: none; }
+.nav a:hover { color: var(--accent); }
+
+/* ---- Giriş -------------------------------------------------------------- */
+
+.hero { padding: clamp(3.5rem, 9vw, 7rem) 0 clamp(2.5rem, 6vw, 4.5rem); }
+
+.eyebrow {
+  margin: 0 0 1.25rem;
+  font-size: .78rem;
+  font-weight: 620;
+  letter-spacing: .10em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+h1 {
+  margin: 0 0 1.5rem;
+  font-size: clamp(2rem, 5.2vw, 3.4rem);
+  line-height: 1.12;
+  letter-spacing: -0.028em;
+  font-weight: 660;
+  text-wrap: balance;
+}
+
+.lede {
+  margin: 0 0 1.25rem;
+  max-width: var(--measure);
+  font-size: clamp(1.05rem, 2vw, 1.2rem);
+  color: var(--ink-soft);
+}
+
+.meta {
+  margin: 0;
+  max-width: var(--measure);
+  font-size: .95rem;
+  color: var(--ink-faint);
+}
+
+.meta strong { color: var(--ink-soft); font-weight: 600; }
+
+/* ---- Bölümler ----------------------------------------------------------- */
+
+.band { padding: clamp(3rem, 7vw, 5rem) 0; border-top: 1px solid var(--line); }
+.band.alt { background: var(--paper-warm); }
+
+h2 {
+  margin: 0 0 2rem;
+  font-size: clamp(1.4rem, 3vw, 1.85rem);
+  letter-spacing: -0.02em;
+  font-weight: 640;
+  text-wrap: balance;
+}
+
+p { margin: 0 0 1.15rem; }
+p:last-child { margin-bottom: 0; }
+
+.wrap.narrow p { max-width: var(--measure); }
+
+/* ---- Kart ızgarası ------------------------------------------------------ */
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr));
+  gap: 1.25rem;
+}
+
+.card {
+  padding: 1.6rem;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+
+.card h3 {
+  margin: 0 0 .65rem;
+  font-size: 1.02rem;
+  font-weight: 640;
+  letter-spacing: -0.008em;
+}
+
+.card p {
+  margin: 0;
+  font-size: .95rem;
+  color: var(--ink-soft);
+}
+
+/* ---- Kural listesi ------------------------------------------------------ */
+
+.rules {
+  margin: 0 0 1.15rem;
+  padding-left: 1.15rem;
+  max-width: var(--measure);
+  color: var(--ink-soft);
+}
+
+.rules li { margin-bottom: .6rem; }
+.rules strong { color: var(--ink); font-weight: 620; }
+
+.note {
+  padding: .9rem 1.1rem;
+  border-left: 3px solid var(--accent);
+  background: var(--paper);
+  border-radius: 0 var(--radius) var(--radius) 0;
+  font-size: .94rem;
+  color: var(--ink-soft);
+}
+
+/* ---- Gizlilik sayfası --------------------------------------------------- */
+
+.doc { padding: clamp(2.5rem, 6vw, 4rem) 0 clamp(3rem, 7vw, 5rem); }
+
+.doc h1 { font-size: clamp(1.8rem, 4vw, 2.5rem); margin-bottom: .6rem; }
+
+.updated {
+  margin: 0 0 2.5rem;
+  font-size: .9rem;
+  color: var(--ink-faint);
+}
+
+.doc h2 {
+  margin: 2.5rem 0 .9rem;
+  font-size: 1.15rem;
+  font-weight: 640;
+}
+
+.doc p, .doc li { color: var(--ink-soft); max-width: var(--measure); }
+
+.doc ul { padding-left: 1.15rem; margin: 0 0 1.15rem; }
+.doc li { margin-bottom: .5rem; }
+
+.doc a { color: var(--accent); }
+.doc a:hover { color: var(--accent-lit); }
+
+.back {
+  display: inline-block;
+  margin-bottom: 2rem;
+  font-size: .94rem;
+  color: var(--ink-soft);
+  text-decoration: none;
+}
+
+.back:hover { color: var(--accent); }
+
+/* ---- Alt bilgi ---------------------------------------------------------- */
+
+.site-foot {
+  border-top: 1px solid var(--line);
+  padding: 2.5rem 0;
+  background: var(--paper-warm);
+}
+
+.foot-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+}
+
+.foot-brand { margin: 0 0 .25rem; font-weight: 640; }
+
+.foot-note { margin: 0; font-size: .9rem; color: var(--ink-faint); }
+
+.foot-links {
+  display: flex;
+  flex-direction: column;
+  gap: .4rem;
+  font-size: .92rem;
+}
+
+.foot-links a { color: var(--ink-soft); text-decoration: none; }
+.foot-links a:hover { color: var(--accent); }
+
+:where(a):focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
